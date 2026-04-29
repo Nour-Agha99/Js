@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مقدمة إلى JavaScript</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:        #0d0f14;
+      --surface:   #13161e;
+      --card:      #1a1e2a;
+      --border:    #252936;
+      --accent:    #f7c948;
+      --accent2:   #4fd1c5;
+      --accent3:   #f687b3;
+      --text:      #e8eaf0;
+      --muted:     #7b8299;
+      --code-bg:   #0a0c11;
+      --code-line: #1e2330;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 16px;
+      line-height: 1.8;
+      min-height: 100vh;
+    }
+
+    /* ── background grid ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(247,201,72,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(247,201,72,.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      margin-bottom: 72px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(247,201,72,.1);
+      border: 1px solid rgba(247,201,72,.25);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+      letter-spacing: .04em;
+    }
+
+    .hero-badge span { font-size: 16px; }
+
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 40%, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      margin-bottom: 56px;
+      animation: fadeUp .6s ease both;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(247,201,72,.12);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ── SUBSECTION ── */
+    .sub {
+      margin-bottom: 40px;
+    }
+
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .sub-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent2);
+      flex-shrink: 0;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent2);
+    }
+
+    p {
+      color: #c5c9d8;
+      margin-bottom: 14px;
+    }
+
+    /* ── TIMELINE ── */
+    .timeline {
+      border-right: 2px solid var(--border);
+      padding-right: 24px;
+      margin-top: 8px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 22px;
+    }
+
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      right: -30px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-year {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+      margin-bottom: 2px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .timeline-text { color: #c5c9d8; font-size: .95rem; }
+
+    /* ── USE CARDS ── */
+    .use-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .use-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 18px;
+      transition: border-color .25s, transform .25s;
+    }
+
+    .use-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-3px);
+    }
+
+    .use-icon { font-size: 26px; margin-bottom: 10px; }
+
+    .use-title {
+      font-size: .85rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .use-desc { font-size: .82rem; color: var(--muted); line-height: 1.6; }
+
+    /* ── FEATURE PILLS ── */
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-size: .82rem;
+      color: #c5c9d8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ── CODE BLOCK ── */
+    .code-wrap {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 18px 0;
+      font-family: 'JetBrains Mono', monospace;
+      direction: ltr;
+    }
+
+    .code-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-dots { display: flex; gap: 6px; }
+
+    .code-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .code-lang {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .08em;
+    }
+
+    .code-body {
+      padding: 18px 20px;
+      overflow-x: auto;
+      font-size: 13.5px;
+      line-height: 1.9;
+    }
+
+    .code-body code {
+      white-space: pre;
+      display: block;
+    }
+
+    /* syntax colors */
+    .kw  { color: #c792ea; }   /* keywords */
+    .fn  { color: #82aaff; }   /* functions */
+    .str { color: #c3e88d; }   /* strings */
+    .num { color: #f78c6c; }   /* numbers */
+    .cmt { color: #546e7a; font-style: italic; }  /* comments */
+    .op  { color: var(--accent2); }  /* operators */
+    .var { color: #ffcb6b; }   /* variables */
+    .out { color: var(--accent); }   /* output markers */
+
+    /* ── WHY LIST ── */
+    .why-list { list-style: none; padding: 0; }
+
+    .why-list li {
+      display: flex;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: flex-start;
+    }
+
+    .why-list li:last-child { border-bottom: none; }
+
+    .why-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(79,209,197,.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .why-title {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+      font-size: .95rem;
+    }
+
+    .why-desc { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+
+    /* ── SUMMARY BOX ── */
+    .summary-box {
+      background: linear-gradient(135deg, rgba(247,201,72,.08), rgba(79,209,197,.06));
+      border: 1px solid rgba(247,201,72,.2);
+      border-radius: 16px;
+      padding: 28px 30px;
+      margin-top: 56px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .summary-box::before {
+      content: '{}';
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 80px;
+      color: rgba(247,201,72,.05);
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .summary-box p {
+      color: #dde0ea;
+      font-size: 1rem;
+      line-height: 1.85;
+      margin: 0;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .section:nth-child(2)  { animation-delay: .05s; }
+    .section:nth-child(3)  { animation-delay: .10s; }
+    .section:nth-child(4)  { animation-delay: .15s; }
+    .section:nth-child(5)  { animation-delay: .20s; }
+    .section:nth-child(6)  { animation-delay: .25s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .use-grid { grid-template-columns: 1fr 1fr; }
+      .code-body { font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-badge"><span>⚡</span> دليل المطوّر</div>
+    <h1>مقدمة إلى JavaScript</h1>
+    <p class="hero-sub">لغة الويب الأولى — من المتصفح إلى الخادم إلى الذكاء الاصطناعي</p>
+  </header>
+
+
+  <!-- ١. التعريف -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">١</div>
+      <h2>تعريف لغة JavaScript</h2>
+    </div>
+
+    <p>
+      JavaScript هي لغة برمجة عالية المستوى، ديناميكية، ومفسَّرة (Interpreted)، تُعدّ من أكثر لغات البرمجة استخدامًا في العالم.
+      صُمِّمت في الأصل لإضافة التفاعلية إلى صفحات الويب، وأصبحت الآن لغةً متعددة الاستخدامات تعمل في المتصفحات وعلى الخوادم وفي تطبيقات الهاتف المحمول.
+    </p>
+
+    <div class="features">
+      <div class="pill"><span class="pill-dot"></span> لغة مفسَّرة — يُنفَّذ الكود مباشرةً دون ترجمة مسبقة</div>
+      <div class="pill"><span class="pill-dot"></span> كائنية التوجه — تدعم البرمجة الكائنية (OOP)</div>
+      <div class="pill"><span class="pill-dot"></span> أنواع ديناميكية — لا حاجة لتحديد نوع المتغير مسبقًا</div>
+    </div>
+  </section>
+
+
+  <!-- ٢. التاريخ -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">٢</div>
+      <h2>تاريخ لغة JavaScript</h2>
+    </div>
+
+    <p>
+      ابتكر <strong>Brendan Eich</strong> لغة JavaScript عام 1995 خلال فترة عمله في شركة Netscape Communications.
+      استغرق تطوير النسخة الأولى 10 أيام فقط، وكانت تُسمّى في البداية "Mocha"، ثم تحوّل اسمها إلى "LiveScript"،
+      وأخيرًا إلى "JavaScript" للاستفادة من شعبية لغة Java آنذاك.
+    </p>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-year">1995</div>
+        <div class="timeline-text">الإصدار الأول من JavaScript في متصفح Netscape Navigator</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">1997</div>
+        <div class="timeline-text">معيار ECMAScript الأول (ES1) من منظمة ECMA International</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2009</div>
+        <div class="timeline-text">إطلاق Node.js لتشغيل JavaScript خارج المتصفح</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2015</div>
+        <div class="timeline-text">إصدار ES6 (ECMAScript 2015) الذي أضاف ميزات حديثة جوهرية</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">حتى اليوم</div>
+        <div class="timeline-text">تصدّر تصنيفات Stack Overflow كأكثر لغة استخدامًا لأكثر من 10 سنوات متتالية</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ٣. الاستخدامات -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">٣</div>
+      <h2>استخدامات لغة JavaScript</h2>
+    </div>
+
+    <p>تُستخدم JavaScript في مجالات واسعة جدًا، أبرزها:</p>
+
+    <div class="use-grid">
+      <div class="use-card">
+        <div class="use-icon">🖥️</div>
+        <div class="use-title">تطوير الواجهات (Frontend)</div>
+        <div class="use-desc">الركيزة الأساسية لبناء واجهات المستخدم التفاعلية. أُطر عمل مشهورة مثل React وVue وAngular تعتمد عليها كليًا.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">⚙️</div>
+        <div class="use-title">تطوير الخادم (Backend)</div>
+        <div class="use-desc">بفضل Node.js يمكن استخدام JavaScript على الخادم لبناء APIs وتطبيقات ويب متكاملة.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">📱</div>
+        <div class="use-title">تطبيقات الهاتف المحمول</div>
+        <div class="use-desc">إطار React Native يتيح بناء تطبيقات Android وiOS باستخدام JavaScript.</div>
+      </div>
+      <div class="use-card">
+        <div class="use-icon">🤖</div>
+        <div class="use-title">الألعاب والذكاء الاصطناعي</div>
+        <div class="use-desc">يُمكن استخدامها لبناء ألعاب ويب ونماذج ذكاء اصطناعي عبر مكتبات مثل TensorFlow.js.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ٤. المفاهيم الأساسية -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">٤</div>
+      <h2>المفاهيم الأساسية في JavaScript</h2>
+    </div>
+
+    <!-- ٤.١ المتغيرات -->
+    <div class="sub">
+      <div class="sub-header">
+        <div class="sub-dot"></div>
+        <h3>٤.١ — المتغيرات (Variables)</h3>
+      </div>
+      <p>
+        المتغير هو مساحة في الذاكرة نخصصها لتخزين قيمة.
+        في JavaScript نستخدم الكلمات المفتاحية <code style="color:var(--accent);background:rgba(247,201,72,.1);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.9em;">let</code>،
+        <code style="color:var(--accent);background:rgba(247,201,72,.1);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.9em;">const</code>، و
+        <code style="color:var(--accent);background:rgba(247,201,72,.1);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.9em;">var</code> للتصريح بالمتغيرات.
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="cmt">// تعريف متغيرات</span>
+<span class="kw">let</span>   <span class="var">name</span> <span class="op">=</span> <span class="str">"Ahmed"</span><span class="cmt">;        // يمكن تغيير قيمته لاحقاً</span>
+<span class="kw">const</span> <span class="var">age</span>  <span class="op">=</span> <span class="num">20</span><span class="cmt">;            // قيمة ثابتة لا تتغير</span>
+<span class="kw">var</span>   <span class="var">city</span> <span class="op">=</span> <span class="str">"Riyadh"</span><span class="cmt">;       // طريقة تعريف قديمة</span>
+
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">name</span>)<span class="cmt">;         // Output: Ahmed</span>
+<span class="var">name</span> <span class="op">=</span> <span class="str">"Sara"</span><span class="cmt">;             // تغيير القيمة</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">name</span>)<span class="cmt">;         // Output: Sara</span></code></div>
+      </div>
+    </div>
+
+    <!-- ٤.٢ أنواع البيانات -->
+    <div class="sub">
+      <div class="sub-header">
+        <div class="sub-dot"></div>
+        <h3>٤.٢ — أنواع البيانات (Data Types)</h3>
+      </div>
+      <p>تدعم JavaScript عدة أنواع من البيانات:</p>
+      <div class="features" style="margin-bottom:16px;">
+        <div class="pill"><span class="pill-dot" style="background:#c3e88d"></span> String — نص</div>
+        <div class="pill"><span class="pill-dot" style="background:#f78c6c"></span> Number — رقم</div>
+        <div class="pill"><span class="pill-dot" style="background:#c792ea"></span> Boolean — منطقي</div>
+        <div class="pill"><span class="pill-dot" style="background:#546e7a"></span> Null — فارغ عمدًا</div>
+        <div class="pill"><span class="pill-dot" style="background:#546e7a"></span> Undefined — بدون قيمة</div>
+        <div class="pill"><span class="pill-dot" style="background:#82aaff"></span> Array — مصفوفة</div>
+        <div class="pill"><span class="pill-dot" style="background:var(--accent)"></span> Object — كائن</div>
+      </div>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="kw">let</span> <span class="var">text</span>    <span class="op">=</span> <span class="str">"Hello Nour"</span><span class="cmt">;          // String</span>
+<span class="kw">let</span> <span class="var">number</span>  <span class="op">=</span> <span class="num">2710</span><span class="cmt">;                  // Number</span>
+<span class="kw">let</span> <span class="var">flag</span>    <span class="op">=</span> <span class="kw">true</span><span class="cmt">;                  // Boolean</span>
+<span class="kw">let</span> <span class="var">nothing</span> <span class="op">=</span> <span class="kw">null</span><span class="cmt">;                  // Null</span>
+<span class="kw">let</span> <span class="var">arr</span>     <span class="op">=</span> [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]<span class="cmt">;            // Array</span>
+<span class="kw">let</span> <span class="var">person</span>  <span class="op">=</span> { <span class="var">name</span>: <span class="str">"Nour"</span>, <span class="var">age</span>: <span class="num">26</span> }<span class="cmt">; // Object</span>
+
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="var">text</span>)<span class="cmt">;     // Output: string</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="kw">typeof</span> <span class="var">number</span>)<span class="cmt">;   // Output: number</span></code></div>
+      </div>
+    </div>
+
+    <!-- ٤.٣ العمليات الحسابية -->
+    <div class="sub">
+      <div class="sub-header">
+        <div class="sub-dot"></div>
+        <h3>٤.٣ — العمليات الحسابية (Operators)</h3>
+      </div>
+      <p>تتيح JavaScript إجراء العمليات الحسابية والمقارنة والمنطقية:</p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="cmt">// العمليات الحسابية</span>
+<span class="kw">let</span> <span class="var">a</span> <span class="op">=</span> <span class="num">10</span>, <span class="var">b</span> <span class="op">=</span> <span class="num">3</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">+</span> <span class="var">b</span>)<span class="cmt">;    // جمع          → 13</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">-</span> <span class="var">b</span>)<span class="cmt">;    // طرح          → 7</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">*</span> <span class="var">b</span>)<span class="cmt">;    // ضرب          → 30</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">/</span> <span class="var">b</span>)<span class="cmt">;    // قسمة         → 3.33</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">%</span> <span class="var">b</span>)<span class="cmt">;    // باقي القسمة  → 1</span>
+
+<span class="cmt">// عمليات المقارنة</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">&gt;</span> <span class="var">b</span>)<span class="cmt">;    // أكبر من      → true</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">===</span> <span class="num">10</span>)<span class="cmt">; // يساوي تمامًا → true</span>
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="var">a</span> <span class="op">!==</span> <span class="var">b</span>)<span class="cmt">;  // لا يساوي     → true</span></code></div>
+      </div>
+    </div>
+
+    <!-- ٤.٤ الجمل الشرطية -->
+    <div class="sub">
+      <div class="sub-header">
+        <div class="sub-dot"></div>
+        <h3>٤.٤ — الجمل الشرطية (If / Else)</h3>
+      </div>
+      <p>تُستخدم الجمل الشرطية لاتخاذ القرارات في البرنامج بناءً على شروط معينة:</p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="kw">let</span> <span class="var">score</span> <span class="op">=</span> <span class="num">75</span>;
+
+<span class="kw">if</span> (<span class="var">score</span> <span class="op">&gt;=</span> <span class="num">90</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"ممتاز"</span>);
+} <span class="kw">else if</span> (<span class="var">score</span> <span class="op">&gt;=</span> <span class="num">80</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"جيد جداً"</span>);
+} <span class="kw">else if</span> (<span class="var">score</span> <span class="op">&gt;=</span> <span class="num">70</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"جيد"</span>);       <span class="cmt">// ← يُطبع هذا لأن score = 75</span>
+} <span class="kw">else</span> {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"راسب"</span>);
+}</code></div>
+      </div>
+    </div>
+
+    <!-- ٤.٥ الحلقات -->
+    <div class="sub">
+      <div class="sub-header">
+        <div class="sub-dot"></div>
+        <h3>٤.٥ — الحلقات (Loops)</h3>
+      </div>
+      <p>تُستخدم الحلقات لتكرار تنفيذ مجموعة من التعليمات عدة مرات.</p>
+
+      <p style="color:var(--accent2);font-weight:600;margin-bottom:6px;">حلقة for</p>
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="cmt">// طباعة الأرقام من 1 إلى 5</span>
+<span class="kw">for</span> (<span class="kw">let</span> <span class="var">i</span> <span class="op">=</span> <span class="num">1</span>; <span class="var">i</span> <span class="op">&lt;=</span> <span class="num">5</span>; <span class="var">i</span><span class="op">++</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"العدد: "</span> <span class="op">+</span> <span class="var">i</span>);
+}
+<span class="cmt">// Output: العدد: 1 ، العدد: 2 ، ... ، العدد: 5</span></code></div>
+      </div>
+
+      <p style="color:var(--accent2);font-weight:600;margin-bottom:6px;margin-top:16px;">حلقة while</p>
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="cmt">// تكرار حتى يصل المتغير إلى 3</span>
+<span class="kw">let</span> <span class="var">count</span> <span class="op">=</span> <span class="num">0</span>;
+<span class="kw">while</span> (<span class="var">count</span> <span class="op">&lt;</span> <span class="num">3</span>) {
+    <span class="fn">console</span>.<span class="fn">log</span>(<span class="str">"count = "</span> <span class="op">+</span> <span class="var">count</span>);
+    <span class="var">count</span><span class="op">++</span>;
+}
+<span class="cmt">// Output: count = 0 ، count = 1 ، count = 2</span></code></div>
+      </div>
+    </div>
+
+    <!-- ٤.٦ الدوال -->
+    <div class="sub">
+      <div class="sub-header">
+        <div class="sub-dot"></div>
+        <h3>٤.٦ — الدوال (Functions)</h3>
+      </div>
+      <p>
+        الدالة هي كتلة من الكود يمكن إعادة استخدامها.
+        تُعرَّف باستخدام الكلمة المفتاحية <code style="color:var(--accent);background:rgba(247,201,72,.1);padding:1px 6px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.9em;">function</code>
+        أو بالطريقة المختصرة Arrow Function:
+      </p>
+
+      <div class="code-wrap">
+        <div class="code-header">
+          <div class="code-dots">
+            <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+          </div>
+          <div class="code-lang">JAVASCRIPT</div>
+        </div>
+        <div class="code-body"><code><span class="cmt">// دالة عادية</span>
+<span class="kw">function</span> <span class="fn">greet</span>(<span class="var">name</span>) {
+    <span class="kw">return</span> <span class="str">"مرحباً، "</span> <span class="op">+</span> <span class="var">name</span> <span class="op">+</span> <span class="str">"!"</span>;
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">greet</span>(<span class="str">"Nour"</span>))<span class="cmt">;   // Output: مرحباً، Nour!</span>
+
+<span class="cmt">// دالة حساب المعدل</span>
+<span class="kw">function</span> <span class="fn">average</span>(<span class="var">x</span>, <span class="var">y</span>) {
+    <span class="kw">return</span> (<span class="var">x</span> <span class="op">+</span> <span class="var">y</span>) <span class="op">/</span> <span class="num">2</span>;
+}
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">average</span>(<span class="num">5</span>, <span class="num">3</span>))<span class="cmt">;       // Output: 4</span>
+
+<span class="cmt">// Arrow Function (ES6)</span>
+<span class="kw">const</span> <span class="var">multiply</span> <span class="op">=</span> (<span class="var">a</span>, <span class="var">b</span>) <span class="op">=&gt;</span> <span class="var">a</span> <span class="op">*</span> <span class="var">b</span>;
+<span class="fn">console</span>.<span class="fn">log</span>(<span class="fn">multiply</span>(<span class="num">4</span>, <span class="num">6</span>))<span class="cmt">;    // Output: 24</span></code></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ٥. لماذا JavaScript -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-num">٥</div>
+      <h2>لماذا تُعدّ JavaScript من أهم لغات البرمجة اليوم؟</h2>
+    </div>
+
+    <p>تحتلّ JavaScript مكانةً فريدة في عالم البرمجة لأسباب عدة:</p>
+
+    <ul class="why-list">
+      <li>
+        <div class="why-icon">🌐</div>
+        <div>
+          <div class="why-title">الانتشار الواسع</div>
+          <div class="why-desc">تعمل على جميع المتصفحات الحديثة بدون أي إعداد إضافي، مما يجعلها اللغة الوحيدة التي تعمل بشكل أصلي في بيئة الويب.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-icon">🔁</div>
+        <div>
+          <div class="why-title">استخدام شامل</div>
+          <div class="why-desc">بفضل Node.js أصبح بالإمكان استخدام نفس اللغة في Frontend وBackend، مما يقلل الحاجة إلى تعلم لغات متعددة.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-icon">📦</div>
+        <div>
+          <div class="why-title">بيئة غنية بالمكتبات</div>
+          <div class="why-desc">تمتلك أكبر مستودع للحزم في العالم (npm) بأكثر من مليون حزمة متاحة.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-icon">👥</div>
+        <div>
+          <div class="why-title">مجتمع ضخم</div>
+          <div class="why-desc">مجتمع من المطورين نشط جداً يوفر دعمًا مستمرًا ومصادر تعليمية وافرة.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-icon">💼</div>
+        <div>
+          <div class="why-title">سوق العمل</div>
+          <div class="why-desc">تصدّر قوائم الوظائف المطلوبة في مجال التطوير عالميًا.</div>
+        </div>
+      </li>
+      <li>
+        <div class="why-icon">🚀</div>
+        <div>
+          <div class="why-title">التطور المستمر</div>
+          <div class="why-desc">تُحدَّث اللغة سنويًا بميزات جديدة تواكب احتياجات المطورين.</div>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SUMMARY -->
+  <div class="summary-box">
+    <p>
+      JavaScript ليست مجرد لغة برمجة للويب، بل أصبحت منظومة متكاملة تمتد لتشمل تطوير الخوادم والتطبيقات المحمولة والذكاء الاصطناعي.
+      إتقانها يفتح أمام المبرمج آفاقًا واسعة في سوق العمل التقني الحديث.
+    </p>
+  </div>
+
+</div>
+</body>
+</html>
